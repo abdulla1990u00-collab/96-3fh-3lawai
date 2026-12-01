@@ -9,14 +9,15 @@
     <style>
         :root {
             --bg-color: #0b132b;
-            --card-bg: rgba(26, 37, 75, 0.75);
+            --card-bg: rgba(26, 37, 75, 0.78);
             --accent-primary: #00f2fe;
             --accent-secondary: #4facfe;
             --text-main: #ffffff;
             --text-muted: #94a3b8;
             --danger: #ef4444;
+            --warning: #f59e0b;
             --success: #22c55e;
-            --border-color: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 255, 255, 0.12);
         }
 
         * {
@@ -30,19 +31,20 @@
         body {
             background-color: var(--bg-color);
             background-image:
-                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.08) 0%, transparent 40%);
+                radial-gradient(circle at 12% 18%, rgba(0, 242, 254, 0.10) 0%, transparent 40%),
+                radial-gradient(circle at 88% 82%, rgba(79, 172, 254, 0.10) 0%, transparent 40%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            line-height: 1.65;
         }
 
         header {
-            background: rgba(11, 19, 43, 0.9);
-            backdrop-filter: blur(10px);
+            background: rgba(11, 19, 43, 0.92);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
-            padding: 15px 30px;
+            padding: 14px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -50,7 +52,7 @@
             top: 0;
             z-index: 1000;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 14px;
         }
 
         .logo-container {
@@ -60,12 +62,12 @@
         }
 
         .logo-icon {
-            font-size: 28px;
+            font-size: 26px;
             color: var(--accent-primary);
-            background: rgba(0, 242, 254, 0.1);
+            background: rgba(0, 242, 254, 0.12);
             padding: 10px;
             border-radius: 12px;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.22);
         }
 
         .logo-text h1 {
@@ -81,19 +83,41 @@
             color: var(--text-muted);
         }
 
-        .student-badge {
-            background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(79, 172, 254, 0.15));
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            padding: 6px 16px;
-            border-radius: 20px;
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
             font-size: 13px;
             font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+            background: rgba(0, 242, 254, 0.08);
+        }
+
+        .student-badge {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.16), rgba(79, 172, 254, 0.16));
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
             color: var(--accent-primary);
         }
 
         .main-container {
-            max-width: 1200px;
-            margin: 30px auto;
+            max-width: 1220px;
+            margin: 28px auto;
             padding: 0 20px;
             flex: 1;
             width: 100%;
@@ -101,7 +125,11 @@
 
         .hero-section {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
+            padding: 24px 16px;
+            border-radius: 22px;
+            background: rgba(26, 37, 75, 0.42);
+            border: 1px solid var(--border-color);
         }
 
         .hero-section h2 {
@@ -113,19 +141,75 @@
 
         .hero-section p {
             color: var(--text-muted);
-            font-size: 16px;
+            font-size: 15px;
+            max-width: 760px;
+            margin: 0 auto 20px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .stat-box {
+            background: rgba(11, 19, 43, 0.72);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 20px;
+            color: var(--accent-primary);
+            font-weight: 900;
+        }
+
+        .stat-box span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .section-block {
+            margin-bottom: 42px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h3 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-heading h3 i {
+            color: var(--accent-primary);
         }
 
         .dashboard-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-bottom: 40px;
+            gap: 24px;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 920px) {
             .dashboard-grid {
                 grid-template-columns: 1fr;
+            }
+            .hero-section h2 {
+                font-size: 25px;
             }
         }
 
@@ -134,13 +218,13 @@
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
         }
 
-        .card h3 {
-            font-size: 18px;
-            margin-bottom: 20px;
+        .card h4 {
+            font-size: 17px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -153,61 +237,73 @@
 
         .form-group label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             font-size: 13px;
             color: var(--text-muted);
         }
 
-        select, input {
+        select, input, textarea {
             width: 100%;
-            padding: 12px 15px;
-            background: rgba(11, 19, 43, 0.6);
+            padding: 12px 14px;
+            background: rgba(11, 19, 43, 0.72);
             border: 1px solid var(--border-color);
             border-radius: 12px;
             color: #fff;
             font-size: 14px;
             outline: none;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
-        select:focus, input:focus {
+        select:focus, input:focus, textarea:focus {
             border-color: var(--accent-primary);
             box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
         }
 
         .btn {
             width: 100%;
-            padding: 12px;
+            padding: 12px 16px;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             border: none;
             border-radius: 12px;
             color: #0b132b;
-            font-weight: 700;
-            font-size: 15px;
+            font-weight: 800;
+            font-size: 14px;
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
-            margin-top: 10px;
+            margin-top: 6px;
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+            box-shadow: 0 6px 18px rgba(0, 242, 254, 0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: none;
+            background: rgba(0, 242, 254, 0.14);
+            color: var(--accent-primary);
         }
 
         .result-box {
-            background: rgba(11, 19, 43, 0.8);
-            border-radius: 15px;
+            background: rgba(11, 19, 43, 0.85);
+            border-radius: 16px;
             padding: 20px;
-            margin-top: 20px;
+            margin-top: 18px;
             border: 1px solid var(--border-color);
             text-align: center;
         }
 
         .speed-display {
-            font-size: 48px;
+            font-size: 46px;
             font-weight: 900;
             color: var(--accent-primary);
-            margin: 10px 0;
+            margin: 8px 0;
         }
 
         .speed-unit {
@@ -216,126 +312,238 @@
         }
 
         .speed-details {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 15px;
-            padding-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
             border-top: 1px solid var(--border-color);
-            font-size: 13px;
+            font-size: 12px;
         }
 
         .speed-details div span {
             display: block;
-            font-weight: bold;
+            font-weight: 800;
+            font-size: 14px;
             color: #fff;
             margin-top: 4px;
+        }
+
+        .status-ok {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .status-warn {
+            color: var(--warning);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .status-danger {
+            color: var(--danger);
+            font-weight: 700;
+            font-size: 14px;
         }
 
         .gps-saher-section {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 26px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .gps-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 14px;
         }
 
         .gps-title {
             display: flex;
             align-items: center;
             gap: 12px;
-            font-size: 20px;
+            font-size: 19px;
             color: #fff;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .gps-icon-pulse {
-            font-size: 24px;
+            font-size: 22px;
             color: var(--accent-primary);
             background: rgba(0, 242, 254, 0.15);
             padding: 12px;
             border-radius: 50%;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
             animation: pulse-gps 2s infinite;
         }
 
         @keyframes pulse-gps {
             0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(0, 242, 254, 0); }
+            70% { box-shadow: 0 0 0 14px rgba(0, 242, 254, 0); }
             100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
+        }
+
+        .filter-bar {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .filter-bar {
+                grid-template-columns: 1fr;
+            }
+            .speed-details {
+                grid-template-columns: 1fr;
+            }
         }
 
         .gps-screen {
             background: rgba(11, 19, 43, 0.85);
-            border: 1px solid rgba(0, 242, 254, 0.3);
+            border: 1px solid rgba(0, 242, 254, 0.28);
             border-radius: 16px;
-            padding: 25px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
+            padding: 22px;
         }
 
         .radar-status {
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 800;
             color: var(--accent-primary);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
+            text-align: center;
         }
 
         .radar-locations-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 15px;
-            margin-top: 20px;
-            text-align: right;
+            margin-top: 14px;
         }
 
         .radar-item {
-            background: rgba(26, 37, 75, 0.8);
+            background: rgba(26, 37, 75, 0.85);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 15px;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
         }
 
-        .radar-item h4 {
+        .radar-item h5 {
             color: #fff;
             font-size: 15px;
-            margin-bottom: 6px;
+            font-weight: 800;
         }
 
         .radar-item p {
             color: var(--text-muted);
             font-size: 13px;
-            margin-bottom: 8px;
+        }
+
+        .radar-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .badge-speed {
-            display: inline-block;
-            background: rgba(0, 242, 254, 0.15);
+            background: rgba(0, 242, 254, 0.16);
             color: var(--accent-primary);
-            padding: 3px 10px;
+            padding: 4px 10px;
             border-radius: 8px;
             font-size: 12px;
+            font-weight: 800;
+        }
+
+        .badge-type {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
             font-weight: 700;
         }
 
-        .status-ok {
-            color: var(--success);
-            font-weight: 700;
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
         }
 
-        .status-warn {
-            color: var(--danger);
-            font-weight: 700;
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: rgba(11, 19, 43, 0.85);
+            color: var(--accent-primary);
+            font-weight: 800;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .tip-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .tip-card i {
+            font-size: 22px;
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .tip-card h5 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .tip-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .disclaimer-banner {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fde68a;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 13px;
+            margin-bottom: 24px;
         }
 
         footer {
@@ -344,7 +552,7 @@
             border-top: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 13px;
-            background: rgba(11, 19, 43, 0.8);
+            background: rgba(11, 19, 43, 0.88);
         }
     </style>
 </head>
@@ -358,107 +566,313 @@
                 <p>دليلك الذكي للسرعات وأماكن الرصد</p>
             </div>
         </div>
-        <div class="student-badge">نسخة تجريبية • GitHub Pages</div>
+
+        <nav class="nav-links">
+            <a href="#calculator">حاسبة السرعة</a>
+            <a href="#radar">رادار الرصد</a>
+            <a href="#roads-guide">دليل الطرق</a>
+            <a href="#report-point">إضافة نقطة</a>
+            <a href="#safety-tips">السلامة</a>
+        </nav>
+
+        <div class="student-badge">نسخة متكاملة • GitHub Pages</div>
     </header>
 
     <main class="main-container">
         <section class="hero-section">
             <h2>اعرف سرعة الطريق قبل ما تمشي</h2>
-            <p>أداة توضيحية لحساب حدود السرعة وفحص حالة السرعة ومواقع الرصد المقترحة</p>
+            <p>منصة تفاعلية لحساب حدود السرعة، فحص حالة القيادة، استعراض نقاط الرصد التوضيحية، وإضافة نقاط تجريبية خاصة بك.</p>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <strong id="totalPointsCount">0</strong>
+                    <span>نقطة رصد مسجلة</span>
+                </div>
+                <div class="stat-box">
+                    <strong>5 أنواع</strong>
+                    <span>تصنيفات للطرق</span>
+                </div>
+                <div class="stat-box">
+                    <strong>GPS + مدن</strong>
+                    <span>تحديد سريع للموقع</span>
+                </div>
+                <div class="stat-box">
+                    <strong>فوري</strong>
+                    <span>حساب السرعة والتنبيه</span>
+                </div>
+            </div>
         </section>
 
-        <section class="dashboard-grid">
-            <div class="card">
-                <h3><i class="fa-solid fa-road"></i> حاسبة سرعة الطريق</h3>
-                <div class="form-group">
-                    <label for="roadType">نوع الطريق</label>
-                    <select id="roadType">
-                        <option value="120">طريق سريع خارج المدينة (120 كم/س)</option>
-                        <option value="100">طريق دائري / محوري رئيسي (100 كم/س)</option>
-                        <option value="80">طريق شرياني داخل المدينة (80 كم/س)</option>
-                        <option value="60">شارع تجاري أو حي سكني واسع (60 كم/س)</option>
-                        <option value="40">منطقة سكنية / مدارس (40 كم/س)</option>
-                    </select>
-                </div>
+        <div class="disclaimer-banner">
+            <i class="fa-solid fa-circle-info"></i>
+            <strong>تنويه:</strong> جميع نقاط الرصد والبيانات المعروضة في هذا الموقع هي بيانات توضيحية وتجريبية لأغراض العرض والتجربة، ولا تغني عن اللوحات المرورية الرسمية والأنظمة المعتمدة على الطريق.
+        </div>
 
-                <div class="form-group">
-                    <label for="currentSpeed">سرعتك الحالية (كم/س) - اختياري</label>
-                    <input type="number" id="currentSpeed" placeholder="مثال: 115" min="0" max="260">
-                </div>
+        <section id="calculator" class="section-block">
+            <div class="section-heading">
+                <h3><i class="fa-solid fa-calculator"></i> حاسبة السرعة والمدينة</h3>
+            </div>
 
-                <button class="btn" onclick="calculateSpeed()">احسب الحالة</button>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h4><i class="fa-solid fa-road"></i> فحص سرعة الطريق</h4>
+                    <div class="form-group">
+                        <label for="roadType">اختر نوع الطريق</label>
+                        <select id="roadType" onchange="calculateSpeed()">
+                            <option value="120">طريق سريع خارج المدينة (120 كم/س)</option>
+                            <option value="100">طريق دائري / محوري رئيسي (100 كم/س)</option>
+                            <option value="80">طريق شرياني داخل المدينة (80 كم/س)</option>
+                            <option value="60">شارع تجاري أو حي سكني واسع (60 كم/س)</option>
+                            <option value="40">منطقة سكنية / مدارس (40 كم/س)</option>
+                        </select>
+                    </div>
 
-                <div class="result-box">
-                    <div>الحد النظامي للسرعة</div>
-                    <div class="speed-display" id="limitDisplay">120 <span class="speed-unit">كم/س</span></div>
-                    <div id="speedStatus" class="status-ok">أدخل سرعتك للتحقق من الحالة</div>
+                    <div class="form-group">
+                        <label for="currentSpeed">سرعتك الحالية (كم/س) - اختياري</label>
+                        <input type="number" id="currentSpeed" placeholder="مثال: 115" min="0" max="280" oninput="calculateSpeed()">
+                    </div>
 
-                    <div class="speed-details">
-                        <div>هامش التنبيه <span id="bufferDisplay">+10 كم/س</span></div>
-                        <div>السرعة الآمنة <span id="safeDisplay">≤ 120 كم/س</span></div>
+                    <button class="btn" onclick="calculateSpeed()">تحديث نتيجة الفحص</button>
+
+                    <div class="result-box">
+                        <div>الحد النظامي للسرعة</div>
+                        <div class="speed-display" id="limitDisplay">120 <span class="speed-unit">كم/س</span></div>
+                        <div id="speedStatus" class="status-ok">أدخل سرعتك للتحقق من الحالة</div>
+
+                        <div class="speed-details">
+                            <div>الحد النظامي <span id="safeDisplay">120 كم/س</span></div>
+                            <div>هامش التنبيه <span id="bufferDisplay">+10 كم/س</span></div>
+                            <div>نقطة الرصد المتوقعة <span id="triggerDisplay">131 كم/س</span></div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="card">
-                <h3><i class="fa-solid fa-location-dot"></i> اختيار المدينة للرصد</h3>
-                <div class="form-group">
-                    <label for="citySelect">اختر المدينة</label>
-                    <select id="citySelect" onchange="updateRadarByCity()">
-                        <option value="general">الرياض / الدمام / جدة (نقاط نموذجية)</option>
-                        <option value="khafji">الخفجي والطرق الساحلية (نقاط نموذجية)</option>
-                    </select>
+                <div class="card">
+                    <h4><i class="fa-solid fa-location-dot"></i> اختيار المدينة وتحديد الموقع (GPS)</h4>
+                    <div class="form-group">
+                        <label for="citySelect">اختر المدينة لعرض النقاط</label>
+                        <select id="citySelect" onchange="renderRadar()">
+                            <option value="all">جميع المدن التجريبية</option>
+                            <option value="riyadh">الرياض</option>
+                            <option value="dammam">الدمام والخبر</option>
+                            <option value="jeddah">جدة</option>
+                            <option value="khafji">الخفجي والطرق الساحلية</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>حالة الموقع الجغرافي</label>
+                        <input type="text" id="gpsStatusInput" value="الموقع: غير مفعل بعد" readonly>
+                    </div>
+
+                    <button class="btn" onclick="detectLocation()">
+                        <i class="fa-solid fa-location-crosshairs"></i> تحديد موقعي الحالي عبر GPS
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetFilters()">
+                        إعادة ضبط الفلاتر
+                    </button>
                 </div>
-                <p style="color: var(--text-muted); font-size: 13px; line-height: 1.8;">
-                    ملاحظة: البيانات المعروضة في هذا النموذج تعليمية وتوضيحية ولا تغني عن اللوحات المرورية الرسمية على الطريق أو المصادر المعتمدة.
-                </p>
-                <button class="btn" onclick="detectLocation()">تحديد موقعي (GPS)</button>
             </div>
         </section>
 
-        <section class="gps-saher-section">
-            <div class="gps-header">
-                <div class="gps-title">
-                    <div class="gps-icon-pulse"><i class="fa-solid fa-satellite-dish"></i></div>
-                    <div>رادار الرصد ونقاط السرعة</div>
-                </div>
-                <div id="gpsCoords" style="color: var(--text-muted); font-size: 13px;">الموقع: غير محدد</div>
+        <section id="radar" class="section-block">
+            <div class="section-heading">
+                <h3><i class="fa-solid fa-satellite-dish"></i> رادار الرصد ونقاط السرعة</h3>
             </div>
 
-            <div class="gps-screen">
-                <div class="radar-status" id="radarStatus">الرادار جاهز — اختر مدينة أو فعّل الموقع</div>
-                <div class="radar-locations-grid" id="radarList"></div>
+            <div class="gps-saher-section">
+                <div class="gps-header">
+                    <div class="gps-title">
+                        <div class="gps-icon-pulse"><i class="fa-solid fa-radar"></i></div>
+                        <div>لوحة عرض النقاط المسجلة</div>
+                    </div>
+                    <div id="gpsCoords" style="color: var(--text-muted); font-size: 13px;">الإحداثيات: --</div>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" placeholder="ابحث باسم الطريق أو ملاحظة الرصد..." oninput="renderRadar()">
+                    <select id="monitorTypeFilter" onchange="renderRadar()">
+                        <option value="all">كل أنواع الرصد</option>
+                        <option value="ثابت">رصد ثابت</option>
+                        <option value="متحرك">رصد متحرك</option>
+                        <option value="مخصص">نقاط مضافة بواسطتك</option>
+                    </select>
+                </div>
+
+                <div class="gps-screen">
+                    <div class="radar-status" id="radarStatus">جاري عرض نقاط الرصد...</div>
+                    <div class="radar-locations-grid" id="radarList"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roads-guide" class="section-block">
+            <div class="section-heading">
+                <h3><i class="fa-solid fa-table-list"></i> دليل السرعات النظامية حسب نوع الطريق</h3>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نوع الطريق</th>
+                            <th>الحد النظامي</th>
+                            <th>هامش التنبيه</th>
+                            <th>ملاحظات القيادة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>طريق سريع خارج المدينة</td>
+                            <td><strong>120 كم/س</strong></td>
+                            <td>+10 كم/س</td>
+                            <td>التزم بالمسار الأيمن أو الأوسط إلا للتجاوز الآمن.</td>
+                        </tr>
+                        <tr>
+                            <td>طريق دائري / محوري رئيسي</td>
+                            <td><strong>100 كم/س</strong></td>
+                            <td>+10 كم/س</td>
+                            <td>انتبه لمداخل ومخارج الجسور والتقاطعات العلوية.</td>
+                        </tr>
+                        <tr>
+                            <td>طريق شرياني داخل المدينة</td>
+                            <td><strong>80 كم/س</strong></td>
+                            <td>+10 كم/س</td>
+                            <td>احذر من التوقف المفاجئ أو تغير المسارات بكثافة.</td>
+                        </tr>
+                        <tr>
+                            <td>شارع تجاري أو حي سكني واسع</td>
+                            <td><strong>60 كم/س</strong></td>
+                            <td>+10 كم/س</td>
+                            <td>راقب المواقف الجانبية وحركة المشاة والدراجات.</td>
+                        </tr>
+                        <tr>
+                            <td>مناطق سكنية / مدارس</td>
+                            <td><strong>40 كم/س</strong></td>
+                            <td>+10 كم/س</td>
+                            <td>أولوية قصوى لسلامة الأطفال والمشاة والعبور.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="report-point" class="section-block">
+            <div class="section-heading">
+                <h3><i class="fa-solid fa-plus-circle"></i> إضافة نقطة رصد تجريبية خاصة بك</h3>
+            </div>
+
+            <div class="card">
+                <h4><i class="fa-solid fa-map-pin"></i> تسجيل نقطة جديدة (تُحفظ في متصفحك)</h4>
+                <div class="dashboard-grid" style="margin-bottom: 0;">
+                    <div>
+                        <div class="form-group">
+                            <label for="newPointTitle">اسم الطريق أو الموقع</label>
+                            <input type="text" id="newPointTitle" placeholder="مثال: طريق الخليج - تقاطع الكورنيش">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPointCity">المدينة</label>
+                            <select id="newPointCity">
+                                <option value="riyadh">الرياض</option>
+                                <option value="dammam">الدمام والخبر</option>
+                                <option value="jeddah">جدة</option>
+                                <option value="khafji">الخفجي والطرق الساحلية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label for="newPointSpeed">السرعة المحددة (كم/س)</label>
+                            <input type="number" id="newPointSpeed" placeholder="مثال: 80" min="20" max="160">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPointNote">ملاحظة</label>
+                            <input type="text" id="newPointNote" placeholder="مثال: نقطة تجريبية أضفتها بنفسي">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="addCustomPoint()">إضافة النقطة إلى الرادار</button>
+                <button class="btn btn-secondary" onclick="clearCustomPoints()">حذف النقاط المضافة يدوياً</button>
+            </div>
+        </section>
+
+        <section id="safety-tips" class="section-block">
+            <div class="section-heading">
+                <h3><i class="fa-solid fa-shield-halved"></i> إرشادات القيادة الآمنة</h3>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fa-solid fa-eye"></i>
+                    <h5>الالتزام باللوحات الإرشادية</h5>
+                    <p>اللوحات الميدانية على الطريق هي المرجع الأساسي لأي تغيير مؤقت أو دائم في سرعة الطريق.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <h5>تعديل السرعة مع الطقس</h5>
+                    <p>في الأمطار أو الضباب أو الغبار، خفّف سرعتك واترك مسافة أمان أكبر من المركبة الأمامية.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h5>تجنب الانشغال أثناء القيادة</h5>
+                    <p>لا تستخدم الهاتف أو تضبط الإعدادات وأنت تقود؛ جهّز وجهتك وخياراتك قبل الانطلاق.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h5>الانطلاق بوقت كافٍ</h5>
+                    <p>تخصيص وقت إضافي للرحلة يقلل التوتر ويجنبك التسرع أو التجاوزات الخطرة.</p>
+                </div>
             </div>
         </section>
     </main>
 
     <footer>
-        تم النشر عبر GitHub Pages • مشروع رَصْد الطرق
+        منصة رَصْد الطرق • نسخة كاملة منشورة عبر GitHub Pages
     </footer>
 
     <script>
-        const radarData = {
-            general: [
-                { title: "الطريق الدائري الشرقي", note: "مراقبة سرعة مستمرة على المسارات الرئيسية", speed: "100 كم/س" },
-                { title: "طريق الملك فهد", note: "نقطة رصد بالقرب من التقاطعات الحيوية", speed: "80 كم/س" },
-                { title: "طريق المطار السريع", note: "مسار سريع يتطلب الالتزام بالحد المعلن", speed: "120 كم/س" }
-            ],
-            khafji: [
-                { title: "الطريق الساحلي الدولي", note: "مراقبة سرعة على المسارات الطويلة", speed: "120 كم/س" },
-                { title: "طريق الملك عبدالعزيز", note: "تقاطعات ومناطق حركة نشطة", speed: "80 كم/س" },
-                { title: "شوارع الأحياء والمدارس", note: "تهدئة السرعة وحماية المشاة", speed: "40 كم/س" }
-            ]
-        };
+        const DEFAULT_POINTS = [
+            { id: 1, city: "riyadh", title: "الطريق الدائري الشمالي", note: "مراقبة سرعة على المسارات الرئيسية", speed: "100 كم/س", type: "ثابت", custom: false },
+            { id: 2, city: "riyadh", title: "طريق الملك فهد", note: "نقطة رصد بالقرب من التقاطعات الحيوية", speed: "80 كم/س", type: "ثابت", custom: false },
+            { id: 3, city: "dammam", title: "طريق الملك فهد السريع (الدمام - الظهران)", note: "مسار سريع يتطلب الالتزام بالحد المعلن", speed: "120 كم/س", type: "ثابت", custom: false },
+            { id: 4, city: "dammam", title: "طريق الأمير محمد بن فهد", note: "نقطة مراقبة داخل النطاق العمراني", speed: "80 كم/س", type: "متحرك", custom: false },
+            { id: 5, city: "jeddah", title: "طريق المدينة المنورة", note: "مراقبة سرعة مستمرة على المسارات الطويلة", speed: "80 كم/س", type: "ثابت", custom: false },
+            { id: 6, city: "khafji", title: "الطريق الساحلي الدولي", note: "مراقبة سرعة على المسارات الساحلية", speed: "120 كم/س", type: "متحرك", custom: false }
+        ];
+
+        const STORAGE_KEY = "rasd_custom_points_v1";
+
+        function getCustomPoints() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCustomPoints(points) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(points));
+        }
+
+        function getAllPoints() {
+            return [...DEFAULT_POINTS, ...getCustomPoints()];
+        }
 
         function calculateSpeed() {
             const limit = parseInt(document.getElementById("roadType").value, 10);
             const currentVal = document.getElementById("currentSpeed").value;
             const limitDisplay = document.getElementById("limitDisplay");
-            const speedStatus = document.getElementById("speedStatus");
             const safeDisplay = document.getElementById("safeDisplay");
+            const triggerDisplay = document.getElementById("triggerDisplay");
+            const speedStatus = document.getElementById("speedStatus");
 
+            const triggerSpeed = limit + 11;
             limitDisplay.innerHTML = `${limit} <span class="speed-unit">كم/س</span>`;
-            safeDisplay.textContent = `≤ ${limit} كم/س`;
+            safeDisplay.textContent = `${limit} كم/س`;
+            triggerDisplay.textContent = `${triggerSpeed} كم/س`;
 
             if (currentVal === "" || isNaN(currentVal)) {
                 speedStatus.className = "status-ok";
@@ -470,53 +884,145 @@
             if (speed <= limit) {
                 speedStatus.className = "status-ok";
                 speedStatus.textContent = `ممتاز! سرعتك (${speed} كم/س) ضمن الحد النظامي`;
-            } else {
+            } else if (speed <= limit + 10) {
                 speedStatus.className = "status-warn";
-                speedStatus.textContent = `تنبيه! تجاوزت الحد النظامي بمقدار (${speed - limit} كم/س)`;
+                speedStatus.textContent = `تنبيه! تجاوزت الحد بـ (${speed - limit} كم/س) وضمن هامش التنبيه (+10)`;
+            } else {
+                speedStatus.className = "status-danger";
+                speedStatus.textContent = `خطر / تجاوز! سرعتك (${speed} كم/س) أعلى من هامش التنبيه`;
             }
         }
 
-        function updateRadarByCity() {
+        function renderRadar() {
             const city = document.getElementById("citySelect").value;
-            const listEl = document.getElementById("radarList");
-            const statusEl = document.getElementById("radarStatus");
-            const items = radarData[city] || radarData.general;
+            const searchText = document.getElementById("searchInput").value.trim().toLowerCase();
+            const monitorFilter = document.getElementById("monitorTypeFilter").value;
+            const radarList = document.getElementById("radarList");
+            const radarStatus = document.getElementById("radarStatus");
+            const countEl = document.getElementById("totalPointsCount");
 
-            statusEl.textContent = `تم تحديث نقاط الرصد التوضيحية`;
-            listEl.innerHTML = items.map(item => `
+            const allPoints = getAllPoints();
+            countEl.textContent = allPoints.length;
+
+            const filtered = allPoints.filter(item => {
+                const matchCity = city === "all" || item.city === city;
+                const matchType =
+                    monitorFilter === "all" ||
+                    (monitorFilter === "مخصص" && item.custom) ||
+                    item.type === monitorFilter;
+                const matchText =
+                    !searchText ||
+                    item.title.toLowerCase().includes(searchText) ||
+                    item.note.toLowerCase().includes(searchText);
+
+                return matchCity && matchType && matchText;
+            });
+
+            radarStatus.textContent = `تم العثور على (${filtered.length}) نقطة رصد مطابقة`;
+
+            if (filtered.length === 0) {
+                radarList.innerHTML = `
+                    <div class="radar-item" style="text-align: center; grid-column: 1 / -1;">
+                        <h5>لا توجد نقاط مطابقة للبحث أو الفلتر الحالي</h5>
+                        <p>جرّب تغيير المدينة أو مسح عبارة البحث أو إضافة نقطة جديدة.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            radarList.innerHTML = filtered.map(item => `
                 <div class="radar-item">
-                    <h4>${item.title}</h4>
-                    <p>${item.note}</p>
-                    <span class="badge-speed">${item.speed}</span>
+                    <div>
+                        <h5>${escapeHtml(item.title)}</h5>
+                        <p>${escapeHtml(item.note)}</p>
+                    </div>
+                    <div class="radar-meta">
+                        <span class="badge-speed">${escapeHtml(item.speed)}</span>
+                        <span class="badge-type">${item.custom ? "مضاف يدوياً" : escapeHtml(item.type)}</span>
+                    </div>
                 </div>
             `).join("");
         }
 
-        function detectLocation() {
-            const coordsEl = document.getElementById("gpsCoords");
-            const statusEl = document.getElementById("radarStatus");
+        function addCustomPoint() {
+            const title = document.getElementById("newPointTitle").value.trim();
+            const city = document.getElementById("newPointCity").value;
+            const speedNum = parseInt(document.getElementById("newPointSpeed").value, 10);
+            const note = document.getElementById("newPointNote").value.trim() || "نقطة رصد تجريبية مضافة من المستخدم";
 
-            if (!navigator.geolocation) {
-                statusEl.textContent = "المتصفح لا يدعم تحديد الموقع الجغرافي";
+            if (!title || isNaN(speedNum) || speedNum <= 0) {
+                alert("يرجى إدخال اسم الطريق والسرعة بشكل صحيح.");
                 return;
             }
 
-            statusEl.textContent = "جاري طلب إذن الموقع...";
+            const customPoints = getCustomPoints();
+            customPoints.push({
+                id: Date.now(),
+                city,
+                title,
+                note,
+                speed: `${speedNum} كم/س`,
+                type: "مخصص",
+                custom: true
+            });
+
+            saveCustomPoints(customPoints);
+            document.getElementById("newPointTitle").value = "";
+            document.getElementById("newPointSpeed").value = "";
+            document.getElementById("newPointNote").value = "";
+            renderRadar();
+            document.getElementById("radar").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function clearCustomPoints() {
+            localStorage.removeItem(STORAGE_KEY);
+            renderRadar();
+        }
+
+        function resetFilters() {
+            document.getElementById("citySelect").value = "all";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("monitorTypeFilter").value = "all";
+            renderRadar();
+        }
+
+        function detectLocation() {
+            const coordsEl = document.getElementById("gpsCoords");
+            const statusInput = document.getElementById("gpsStatusInput");
+            const radarStatus = document.getElementById("radarStatus");
+
+            if (!navigator.geolocation) {
+                statusInput.value = "المتصفح لا يدعم GPS";
+                radarStatus.textContent = "المتصفح لا يدعم تحديد الموقع الجغرافي";
+                return;
+            }
+
+            statusInput.value = "جاري طلب إذن الموقع...";
+            radarStatus.textContent = "جاري تحديد موقعك الحالي...";
+
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     const lat = pos.coords.latitude.toFixed(4);
                     const lon = pos.coords.longitude.toFixed(4);
                     coordsEl.textContent = `الإحداثيات: ${lat}, ${lon}`;
-                    updateRadarByCity();
+                    statusInput.value = `تم التحديد (${lat}, ${lon})`;
+                    radarStatus.textContent = "تم تحديث حالة الموقع بنجاح";
                 },
                 () => {
-                    statusEl.textContent = "تعذر الوصول للموقع — تم عرض النقاط حسب المدينة المختارة";
-                    updateRadarByCity();
+                    statusInput.value = "تم رفض الإذن أو تعذر التحديد";
+                    radarStatus.textContent = "تعذر الوصول للموقع — يمكنك اختيار المدينة يدوياً";
                 }
             );
         }
 
-        updateRadarByCity();
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        calculateSpeed();
+        renderRadar();
     </script>
 </body>
 </html>
